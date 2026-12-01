@@ -23,7 +23,14 @@ def verify(root=ROOT):
     for key in ('historical_hashes','source_hashes','output_hashes'):
         for name, expected in manifest[key].items():
             assert sha256(root/name)==expected, f'Changed {key}: {name}'
-    assert historical_hashes(root)==manifest['historical_hashes']
+    discovered = historical_hashes(root)
+    # Later weeks have independent artifact trees, reports and notebooks.
+    archived = {name: digest for name, digest in discovered.items()
+                if name in manifest['historical_hashes'] or
+                (not name.startswith(('outputs/week09/', 'outputs/week10/')) and name not in
+                 {'docs/WEEK9_RESULTS.md', 'docs/WEEK10_RESULTS.md', 'docs/week10_example_property.json',
+                  'notebooks/week09_advanced_modeling.ipynb', 'notebooks/week10_final_evaluation.ipynb'})}
+    assert archived == manifest['historical_hashes']
     summary=pd.read_csv(out/'metrics_summary.csv',float_precision='round_trip')
     inventory=pd.read_csv(out/'model_inventory.csv')
     assert len(inventory)==manifest['model_count']
