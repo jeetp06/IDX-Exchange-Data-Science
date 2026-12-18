@@ -1,4 +1,18 @@
-# IDX Exchange: Home Price Prediction
+# IDX Exchange | California single-family home valuation
+
+## Final presentation and prediction demo
+
+[Demo setup and tests](handoff/DEMO.md) | [Final model card](FINAL_MODEL_CARD.md)
+
+Run these commands from the project root in the prepared Windows environment. For a separate checkout, first configure the trusted private folder as described in the demo guide.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+~~~
+
+Choose **Estimate sale price** with the example values. The app only loads the frozen pipeline. For a separate CLI comparison and input checks, run ` .\.venv\Scripts\python.exe scripts/check_demo.py ` in another terminal. Keep the model, boundaries, executed notebooks and internal results outside public Git.
+
+[Field glossary](docs/METADATA_NOTES.md) | [Source distribution notes](docs/README.md)
 
 Notebook source for the California single-family home price prediction internship project. Week 7 is `notebooks/week07_feature_importance.ipynb`; Week 8 is `notebooks/06_evaluation.ipynb`.
 

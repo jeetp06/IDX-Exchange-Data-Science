@@ -15,6 +15,14 @@ __pycache__/
 .venv/
 .uv-cache/
 data/external/
+handoff/private/
+FINAL_INTERNSHIP_AUDIT.md
+*.pptx
+*.zip
+docs/WEEK05_FINDINGS.md
+docs/WEEK06_FINDINGS.md
+docs/*OVERVIEW.html
+docs/*PRESENTATION_GUIDE.md
 docs/WEEK8_RESULTS.md
 docs/WEEK7_RESULTS.md
 docs/WEEK9_RESULTS.md
